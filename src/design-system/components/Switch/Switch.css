@@ -1,0 +1,140 @@
+.tds-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tds-switch--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tds-switch__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.tds-switch__label {
+    font-size: var(--t5-size);
+    color: var(--color-text);
+}
+
+/* Track */
+.tds-switch__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 9999px;
+    background-color: var(--color-border);
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tds-switch--checked .tds-switch__track {
+    background-color: var(--color-primary);
+}
+
+/* Thumb */
+.tds-switch__thumb {
+    position: absolute;
+    background-color: var(--color-surface-elevated);
+    border-radius: 50%;
+    box-shadow: none;
+    transition:
+        transform var(--motion-duration-normal) cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        width     var(--motion-duration-normal) var(--motion-ease-spring),
+        height    var(--motion-duration-normal) var(--motion-ease-spring);
+    will-change: transform, width;
+}
+
+/* Sizes */
+.tds-switch--size-small .tds-switch__track {
+    width: 36px;
+    height: 20px;
+    padding: 1px;
+}
+
+.tds-switch--size-small .tds-switch__thumb {
+    width: 16px;
+    height: 16px;
+    left: 3px;
+}
+
+.tds-switch--size-small.tds-switch--checked .tds-switch__thumb {
+    transform: translateX(16px);
+}
+
+
+.tds-switch--size-medium .tds-switch__track {
+    width: 50px;
+    height: 30px;
+    padding: 1px;
+}
+
+.tds-switch--size-medium .tds-switch__thumb {
+    width: 24px;
+    height: 24px;
+    left: 4px;
+}
+
+.tds-switch--size-medium.tds-switch--checked .tds-switch__thumb {
+    transform: translateX(20px);
+}
+
+.tds-switch--size-large .tds-switch__track {
+    width: 60px;
+    height: 34px;
+    padding: 3px;
+}
+
+.tds-switch--size-large .tds-switch__thumb {
+    width: 30px;
+    height: 30px;
+    left: 4px;
+}
+
+.tds-switch--size-large.tds-switch--checked .tds-switch__thumb {
+    transform: translateX(26px);
+}
+
+/* Touch effect — track squishes */
+.tds-switch--touch-effect:active:not(.tds-switch--disabled) .tds-switch__track {
+    opacity: 0.85;
+    transform: scale(0.97);
+    transition: opacity var(--motion-duration-instant) ease-out, transform var(--motion-duration-instant) ease-out;
+}
+
+/* Thumb stretches horizontally when held (physical switch feel) */
+.tds-switch--touch-effect.tds-switch--size-small:active:not(.tds-switch--disabled) .tds-switch__thumb {
+    width: 20px;
+    transition: width var(--motion-duration-instant) ease-out;
+}
+
+.tds-switch--touch-effect.tds-switch--size-medium:active:not(.tds-switch--disabled) .tds-switch__thumb {
+    width: 30px;
+    transition: width var(--motion-duration-instant) ease-out;
+}
+
+.tds-switch--touch-effect.tds-switch--size-large:active:not(.tds-switch--disabled) .tds-switch__thumb {
+    width: 38px;
+    transition: width var(--motion-duration-instant) ease-out;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-switch__input:focus-visible+.tds-switch__track {
+    outline: none;
+}
+
+.tds-switch__input:focus-visible+.tds-switch__track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}

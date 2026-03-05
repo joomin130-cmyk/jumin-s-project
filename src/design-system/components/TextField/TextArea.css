@@ -1,0 +1,76 @@
+.tds-textarea-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tds-textarea__label {
+    font-size: var(--t6-size);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.tds-textarea__field {
+    position: relative;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+    transition: border-color 0.15s ease;
+    overflow: hidden;
+}
+
+.tds-textarea__field:focus-within {
+    border-color: var(--color-primary);
+}
+
+.tds-textarea__field--error {
+    border-color: var(--color-danger) !important;
+}
+
+.tds-textarea__field--disabled {
+    background-color: var(--color-surface);
+    opacity: 0.6;
+}
+
+.tds-textarea__input {
+    width: 100%;
+    padding: 14px 16px;
+    padding-bottom: 32px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--t5-size);
+    color: var(--color-text);
+    resize: none;
+    box-sizing: border-box;
+    line-height: 1.6;
+}
+
+.tds-textarea__input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.tds-textarea__counter {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: var(--t7-size);
+    color: var(--color-text-secondary);
+}
+
+.tds-textarea__counter--limit {
+    color: var(--color-danger);
+}
+
+.tds-textarea__error {
+    font-size: var(--t7-size);
+    color: var(--color-danger);
+    margin: 0;
+}
+
+.tds-textarea__help {
+    font-size: var(--t7-size);
+    color: var(--color-text-secondary);
+    margin: 0;
+}

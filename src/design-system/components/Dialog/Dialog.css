@@ -1,0 +1,28 @@
+.tds-dialog__title {
+    font-size: var(--t5-size);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 4px 0;
+}
+
+.tds-dialog__description {
+    font-size: var(--t6-size);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+}
+
+.tds-dialog__actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* split (default): 두 버튼이 균등하게 공간을 채움 */
+.tds-dialog__actions--split>* {
+    flex: 1;
+}
+
+/* end: 오른쪽 정렬, 버튼은 콘텐츠 너비만큼만 */
+.tds-dialog__actions--end {
+    justify-content: flex-end;
+}

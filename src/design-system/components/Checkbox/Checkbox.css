@@ -1,0 +1,137 @@
+/* src/design-system/components/Checkbox/Checkbox.css */
+.tds-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.tds-checkbox--disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+/* Hidden native input */
+.tds-checkbox__input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    cursor: inherit;
+    z-index: 1;
+}
+
+.tds-checkbox--disabled .tds-checkbox__input {
+    pointer-events: none;
+}
+
+/*
+ * Circle Checkbox Structure
+ */
+.tds-checkbox__circle-bg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    /* Inactive state */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* spring for transform (press release bounce), in-out for color */
+    transition:
+        background-color var(--motion-duration-normal) var(--motion-ease-in-out),
+        transform        var(--motion-duration-spring) var(--motion-ease-spring);
+    pointer-events: none;
+}
+
+.tds-checkbox__circle-icon {
+    color: #ffffff;
+    opacity: 0;
+    transform: scale(0.5);
+    /*
+     * UNCHECK direction: ease-in-out — no spring overshoot going backward.
+     * CSS uses AFTER-state transition, so unchecking uses this rule.
+     */
+    transition:
+        opacity   var(--motion-duration-normal) var(--motion-ease-in-out),
+        transform var(--motion-duration-normal) var(--motion-ease-in-out);
+}
+
+/* Checked state */
+.tds-checkbox--checked .tds-checkbox__circle-bg {
+    background-color: var(--color-primary);
+}
+
+.tds-checkbox--checked .tds-checkbox__circle-icon {
+    opacity: 1;
+    transform: scale(1);
+    /*
+     * CHECK direction: spring bounce-in — CSS uses AFTER-state transition,
+     * so checking (adding --checked class) uses this spring rule.
+     */
+    transition:
+        opacity   var(--motion-duration-spring) var(--motion-ease-spring),
+        transform var(--motion-duration-spring) var(--motion-ease-spring);
+}
+
+/* Interaction state (focus-visible) */
+.tds-checkbox__input:focus-visible+.tds-checkbox__circle-bg {
+    box-shadow: 0 0 0 4px var(--color-state-focus);
+}
+
+/* Wiggle animation for disabled click attempt (Toss pattern) */
+@keyframes shake {
+    0%   { transform: translateX(0); }
+    15%  { transform: translateX(-4px) rotate(-2deg); }
+    30%  { transform: translateX(4px)  rotate(2deg); }
+    45%  { transform: translateX(-3px) rotate(-1deg); }
+    60%  { transform: translateX(3px)  rotate(1deg); }
+    75%  { transform: translateX(-2px); }
+    90%  { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
+.tds-checkbox--shake.tds-checkbox--disabled .tds-checkbox__circle-bg {
+    animation: shake 0.45s var(--motion-ease-in-out);
+}
+
+/* Press scale (enabled only) — include background-color so state change during :active is smooth */
+.tds-checkbox:not(.tds-checkbox--disabled):active .tds-checkbox__circle-bg {
+    transform: scale(0.85);
+    transition:
+        background-color var(--motion-duration-instant) ease-out,
+        transform        var(--motion-duration-instant) ease-out;
+}
+
+/*
+ * Line Checkbox Structure
+ */
+.tds-checkbox__line-icon {
+    width: 100%;
+    height: 100%;
+    color: var(--color-border);
+    transition: color var(--motion-duration-normal) var(--motion-ease-in-out);
+    pointer-events: none;
+}
+
+.tds-checkbox--checked .tds-checkbox__line-icon {
+    color: var(--color-primary);
+    transition: color var(--motion-duration-spring) var(--motion-ease-spring);
+}
+
+.tds-checkbox__input:focus-visible+.tds-checkbox__line-icon {
+    box-shadow: 0 0 0 4px var(--color-state-focus);
+    border-radius: var(--radius-xs, 4px);
+}
+
+.tds-checkbox--shake.tds-checkbox--disabled .tds-checkbox__line-icon {
+    animation: shake 0.45s var(--motion-ease-in-out);
+}

@@ -1,0 +1,242 @@
+/* src/design-system/components/Button/Button.css */
+.tds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-align: center;
+    vertical-align: middle;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--tds-button-radius, var(--radius-lg));
+
+    font-family: inherit;
+    transition:
+        transform        var(--motion-duration-spring) var(--motion-ease-spring),
+        background-color var(--motion-duration-normal)  var(--motion-ease-in-out),
+        color            var(--motion-duration-normal)  var(--motion-ease-in-out),
+        opacity          var(--motion-duration-normal)  var(--motion-ease-in-out);
+    transform-origin: center;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+
+    /* Default CSS Variables */
+    --button-color: #ffffff;
+    --button-background-color: var(--color-primary);
+    --button-disabled-opacity-color: rgba(0, 0, 0, 0.04);
+    --button-disabled-text-opacity: 0.4;
+    --button-gradient-color: rgba(255, 255, 255, 0.2);
+    --button-loader-color: currentColor;
+    --button-loading-background-color: rgba(0, 0, 0, 0.1);
+    --button-loading-opacity: 1;
+    --button-pressed-background-color: rgba(0, 0, 0, 0.1);
+    --button-pressed-opacity: 1;
+
+    color: var(--button-color);
+    background-color: var(--button-background-color);
+}
+
+.tds-button:focus-visible {
+    outline: none;
+}
+
+.tds-button:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Scale down on press — releases with spring */
+.tds-button:active:not(:disabled):not(.tds-button--loading) {
+    transform: scale(var(--motion-scale-pressed-lg));
+    transition:
+        transform        var(--motion-duration-instant) ease-out,
+        background-color var(--motion-duration-instant) ease-out,
+        color            var(--motion-duration-instant) ease-out,
+        opacity          var(--motion-duration-instant) ease-out;
+}
+
+.tds-button:active:not(:disabled):not(.tds-button--loading)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--button-pressed-background-color);
+    opacity: var(--button-pressed-opacity);
+    border-radius: inherit;
+}
+
+/* Base states */
+.tds-button:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-surface);
+    /* TDS Fallback disabled background */
+    color: var(--color-text-secondary);
+    opacity: 1;
+}
+
+/* 
+ * Display variants 
+ */
+.tds-button--display-inline {
+    display: inline-flex;
+}
+
+.tds-button--display-full {
+    display: flex;
+    width: 100%;
+}
+
+/* 
+ * Size variants 
+ */
+.tds-button--size-small {
+    --tds-button-radius: var(--radius-sm);
+    height: 32px;
+    padding: 0 12px;
+    font-size: var(--t7-size);
+    font-weight: var(--t7-weight);
+}
+
+.tds-button--size-medium {
+    --tds-button-radius: var(--radius-md);
+    height: 40px;
+    padding: 0 16px;
+    font-size: var(--t6-size);
+    font-weight: var(--t6-weight);
+}
+
+.tds-button--size-large {
+    --tds-button-radius: var(--radius-lg);
+    height: 48px;
+    padding: 0 20px;
+    font-size: var(--t5-size);
+    font-weight: var(--t5-weight);
+}
+
+.tds-button--size-xlarge {
+    --tds-button-radius: var(--radius-lg);
+    height: 56px;
+    padding: 0 24px;
+    font-size: var(--t4-size);
+    font-weight: var(--t4-weight);
+}
+
+/* 
+ * Color variations 
+ */
+/* Primary */
+.tds-button--color-primary.tds-button--variant-fill {
+    --button-background-color: var(--color-primary);
+    --button-color: #ffffff;
+}
+
+.tds-button--color-primary.tds-button--variant-weak {
+    --button-background-color: var(--color-primary-weak);
+    --button-color: var(--color-primary);
+}
+
+/* Dark -> mapped to Neutral */
+.tds-button--color-dark.tds-button--variant-fill {
+    --button-background-color: var(--color-neutral);
+    --button-color: var(--color-text-inverse);
+}
+
+.tds-button--color-dark.tds-button--variant-weak {
+    --button-background-color: var(--color-neutral-weak);
+    --button-color: var(--color-neutral);
+}
+
+
+/* Danger */
+.tds-button--color-danger.tds-button--variant-fill {
+    --button-background-color: var(--color-danger);
+    --button-color: #ffffff;
+}
+
+.tds-button--color-danger.tds-button--variant-weak {
+    --button-background-color: var(--color-danger-weak);
+    --button-color: var(--color-danger);
+}
+
+/* Light */
+.tds-button--color-light.tds-button--variant-fill {
+    --button-background-color: var(--color-light);
+    --button-color: var(--color-text);
+}
+
+.tds-button--color-light.tds-button--variant-weak {
+    --button-background-color: var(--color-light-weak);
+    --button-color: var(--color-light);
+}
+
+/* 
+ * Loading state 
+ */
+.tds-button--loading {
+    cursor: default;
+    color: transparent !important;
+    /* Hide text */
+}
+
+.tds-button--loading::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--button-loading-background-color);
+    opacity: var(--button-loading-opacity);
+    border-radius: inherit;
+    z-index: 1;
+}
+
+.tds-button__loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 4px;
+    z-index: 2;
+    color: var(--button-loader-color);
+}
+
+.tds-button__loader-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    animation: tds-bounce 1.4s infinite ease-in-out both;
+}
+
+.tds-button__loader-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.tds-button__loader-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes tds-bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* When loading and disabled */
+.tds-button:disabled.tds-button--loading {
+    background-color: var(--color-surface);
+    --button-loader-color: var(--color-text-secondary);
+}

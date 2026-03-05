@@ -1,0 +1,175 @@
+/* ─── Container ──────────────────────────────────────────────────────────── */
+.tds-number-stepper {
+    display: inline-flex;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tds-number-stepper--disabled {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* ─── Button (shared) ────────────────────────────────────────────────────── */
+.tds-number-stepper__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    transition:
+        transform var(--motion-duration-instant) ease-out,
+        background-color var(--motion-duration-fast) var(--motion-ease-in-out);
+    transform-origin: center;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+    padding: 0;
+}
+
+.tds-number-stepper__button:active:not(:disabled) {
+    transform: scale(var(--motion-scale-pressed-md));
+    transition:
+        transform var(--motion-duration-instant) ease-out,
+        background-color var(--motion-duration-instant) ease-out;
+}
+
+.tds-number-stepper__button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.tds-number-stepper__button:focus-visible {
+    outline: none;
+}
+
+/* ─── Value display ──────────────────────────────────────────────────────── */
+.tds-number-stepper__value {
+    padding: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-text);
+    line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FIELD VARIANT
+   ═══════════════════════════════════════════════════════════════════════════ */
+.tds-number-stepper--field {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-background);
+    overflow: hidden;
+}
+
+.tds-number-stepper--field .tds-number-stepper__button {
+    background: transparent;
+    color: var(--color-text);
+    height: 100%;
+}
+
+.tds-number-stepper--field .tds-number-stepper__button:hover:not(:disabled) {
+    background-color: var(--color-surface);
+}
+
+.tds-number-stepper--field .tds-number-stepper__value {
+    flex: 1;
+}
+
+/* Field — sizes */
+.tds-number-stepper--field.tds-number-stepper--size-small {
+    height: 40px;
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-small .tds-number-stepper__button {
+    width: 40px;
+    font-size: var(--t6-size);
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-small .tds-number-stepper__value {
+    font-size: var(--t6-size);
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-medium {
+    height: 48px;
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-medium .tds-number-stepper__button {
+    width: 48px;
+    font-size: var(--t5-size);
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-medium .tds-number-stepper__value {
+    font-size: var(--t5-size);
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-large {
+    height: 56px;
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-large .tds-number-stepper__button {
+    width: 56px;
+    font-size: var(--t4-size);
+}
+
+.tds-number-stepper--field.tds-number-stepper--size-large .tds-number-stepper__value {
+    font-size: var(--t4-size);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STANDALONE VARIANT
+   ═══════════════════════════════════════════════════════════════════════════ */
+.tds-number-stepper--standalone .tds-number-stepper__button {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--greyOpacity100);
+    color: var(--color-text);
+}
+
+.tds-number-stepper--standalone .tds-number-stepper__button:hover:not(:disabled) {
+    background-color: var(--greyOpacity200);
+}
+
+/* Standalone — sizes */
+.tds-number-stepper--standalone.tds-number-stepper--size-small {
+    gap: 0px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-small .tds-number-stepper__button {
+    width: 32px;
+    height: 32px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-small .tds-number-stepper__value {
+    font-size: var(--t6-size);
+    min-width: 32px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-medium {
+    gap: 0px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-medium .tds-number-stepper__button {
+    width: 40px;
+    height: 40px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-medium .tds-number-stepper__value {
+    font-size: var(--t5-size);
+    min-width: 36px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-large {
+    gap: 0px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-large .tds-number-stepper__button {
+    width: 48px;
+    height: 48px;
+}
+
+.tds-number-stepper--standalone.tds-number-stepper--size-large .tds-number-stepper__value {
+    font-size: var(--t4-size);
+    min-width: 40px;
+}

@@ -1,0 +1,52 @@
+.tds-rating {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+}
+
+.tds-rating--readonly {
+    pointer-events: none;
+}
+
+.tds-rating__star {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-border);
+    transition: color 0.1s ease, transform 0.1s ease;
+    padding: 2px;
+    line-height: 1;
+}
+
+.tds-rating__star:hover {
+    transform: scale(1.15);
+}
+
+.tds-rating__star--active {
+    color: var(--color-warning);
+}
+
+.tds-rating__star:disabled {
+    cursor: default;
+}
+
+/* Sizes */
+.tds-rating--size-small .tds-rating__star {
+    font-size: 18px;
+}
+
+.tds-rating--size-medium .tds-rating__star {
+    font-size: 24px;
+}
+
+.tds-rating--size-large .tds-rating__star {
+    font-size: 32px;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-rating__star:focus-visible {
+    outline: none;
+    transform: scale(1.15);
+    background-color: var(--color-state-focus);
+    border-radius: 50%;
+}

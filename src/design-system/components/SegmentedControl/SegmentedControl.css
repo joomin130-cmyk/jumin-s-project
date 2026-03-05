@@ -1,0 +1,83 @@
+.tds-segmented-control {
+    position: relative;
+    display: inline-flex;
+    background-color: var(--color-surface-dimmed);
+    border-radius: var(--radius-md);
+    padding: 3px;
+}
+
+.tds-segmented-control__indicator {
+    position: absolute;
+    top: 3px;
+    height: calc(100% - 6px);
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-sm);
+    transition: left 0.25s cubic-bezier(0.33, 1, 0.68, 1), width 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+    z-index: 0;
+}
+
+.tds-segmented-control__item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    border-radius: 7px;
+    transition:
+        color     var(--motion-duration-normal) var(--motion-ease-in-out),
+        transform var(--motion-duration-spring) var(--motion-ease-spring);
+    transform-origin: center;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+}
+
+.tds-segmented-control__item:active:not(:disabled) {
+    transform: scale(var(--motion-scale-pressed-md));
+    transition:
+        color     var(--motion-duration-instant) ease-out,
+        transform var(--motion-duration-instant) ease-out;
+}
+
+.tds-segmented-control__item--active {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.tds-segmented-control__item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-segmented-control__item:focus-visible {
+    outline: none;
+}
+
+.tds-segmented-control__item:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Sizes */
+.tds-segmented-control--size-small .tds-segmented-control__item {
+    height: 28px;
+    padding: 0 12px;
+    font-size: var(--t7-size);
+}
+
+.tds-segmented-control--size-medium .tds-segmented-control__item {
+    height: 34px;
+    padding: 0 16px;
+    font-size: var(--t6-size);
+}

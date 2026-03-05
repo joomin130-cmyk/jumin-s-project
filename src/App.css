@@ -1,0 +1,346 @@
+/* src/App.css */
+
+/* ─── Global Layout ─────────────────────────────────────────────────────── */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.app-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+.app-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  overflow-y: auto;
+  padding: 12px 8px 32px;
+}
+
+.sidebar-group {
+  margin-bottom: 4px;
+}
+
+.sidebar-group-label {
+  display: block;
+  padding: 16px 12px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.sidebar-nav-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font-family);
+  line-height: 1.4;
+}
+
+.sidebar-nav-item:hover {
+  background: var(--greyOpacity100);
+  color: var(--color-text);
+}
+
+.sidebar-nav-item.active {
+  background: var(--greyOpacity200);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ─── Main Content ───────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.page-content {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 40px 48px 80px;
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  margin-bottom: 16px;
+}
+
+.page-breadcrumb__sep {
+  color: var(--color-border-active);
+  font-size: 14px;
+}
+
+.page-breadcrumb__current {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Page Title & Description ──────────────────────────────────────────── */
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0 0 12px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.page-desc {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin: 0 0 32px;
+}
+
+/* ─── Inline Code ────────────────────────────────────────────────────────── */
+.inline-code {
+  display: inline;
+  font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+  font-size: 0.88em;
+  background: var(--color-surface-dimmed);
+  color: var(--color-text);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--color-border);
+}
+
+/* ─── Hero Preview ───────────────────────────────────────────────────────── */
+.preview-hero {
+  padding: 40px 32px;
+  background: var(--color-background);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+/* ─── Usage Section ──────────────────────────────────────────────────────── */
+.usage-section {
+  /* wrapper */
+}
+
+.usage-section__title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  letter-spacing: -0.01em;
+}
+
+/* ─── Usage Subsection ───────────────────────────────────────────────────── */
+.usage-subsection {
+  margin-bottom: 48px;
+}
+
+.usage-subsection:last-child {
+  margin-bottom: 0;
+}
+
+.usage-subsection__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.usage-subsection__desc {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+
+/* ─── Preview Frame ──────────────────────────────────────────────────────── */
+.preview-frame {
+  padding: 32px 24px;
+  background: var(--color-surface);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.preview-frame+.preview-frame {
+  margin-top: 12px;
+}
+
+.preview-frame--padded {
+  padding: 40px 32px;
+}
+
+.preview-frame--white {
+  background: var(--color-background);
+}
+
+/* ─── Color Grid ─────────────────────────────────────────────────────────── */
+.color-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.color-column {
+  display: flex;
+  flex-direction: column;
+  width: 100px;
+}
+
+.color-swatch-title {
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.color-swatch {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.color-swatch:nth-child(n+2):nth-child(-n+6) {
+  color: rgba(0, 0, 0, 0.6);
+  text-shadow: none;
+}
+
+/* Semantic Token Swatches */
+.semantic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.semantic-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.semantic-swatch__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-weak);
+}
+
+.semantic-swatch__token {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Props Table ────────────────────────────────────────────────────────── */
+.props-table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.props-table th {
+  text-align: left;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.props-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.props-table tr:last-child td {
+  border-bottom: none;
+}
+
+.props-table tr:hover td {
+  background: var(--greyOpacity50);
+}
+
+.prop-name {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.prop-type {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.prop-default {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* ─── Flex Utilities ─────────────────────────────────────────────────────── */
+.flex-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

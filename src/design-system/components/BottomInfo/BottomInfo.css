@@ -1,0 +1,90 @@
+.tds-bottom-info__overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: var(--z-modal, 1000);
+    display: flex;
+    align-items: flex-end;
+    animation: tds-bottom-info-overlay-appear 0.2s ease;
+}
+
+@keyframes tds-bottom-info-overlay-appear {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ─── Panel ──────────────────────────────────────────────────────────────── */
+.tds-bottom-info {
+    width: 100%;
+    background-color: var(--color-background);
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    padding: 12px 24px 32px;
+    box-sizing: border-box;
+    animation: tds-bottom-info-appear 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes tds-bottom-info-appear {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+/* ─── Handle ─────────────────────────────────────────────────────────────── */
+.tds-bottom-info__handle {
+    width: 36px;
+    height: 4px;
+    background-color: var(--color-border-active);
+    border-radius: 9999px;
+    margin: 0 auto 16px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.tds-bottom-info__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.tds-bottom-info__title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-text);
+    flex: 1;
+}
+
+.tds-bottom-info__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: background-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.tds-bottom-info__close:hover {
+    background-color: var(--greyOpacity100);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-bottom-info__close:focus-visible {
+    outline: none;
+    background-color: var(--greyOpacity200);
+}
+
+/* ─── Description ────────────────────────────────────────────────────────── */
+.tds-bottom-info__description {
+    margin: 0 0 16px;
+    color: var(--color-text-secondary);
+}
+
+/* ─── Body ───────────────────────────────────────────────────────────────── */
+.tds-bottom-info__body {
+    margin-top: 8px;
+}

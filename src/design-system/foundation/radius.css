@@ -1,0 +1,14 @@
+/* src/design-system/foundation/radius.css */
+:root {
+    /* ─── Radius Scale ───────────────────────────────────────────────────────── */
+    --radius-none:  0px;
+    --radius-xs:    4px;     /* handle bar, TextButton focus ring, line checkbox  */
+    --radius-sm:    8px;     /* Badge, Tooltip, button-sm, card asset icon        */
+    --radius-md:    10px;    /* SegmentedControl, TextArea, button-md             */
+    --radius-lg:    12px;    /* Button-lg/xl, Toast, SearchField, squircle icon   */
+    --radius-input: 14px;    /* TextField box container                           */
+    --radius-xl:    16px;    /* Menu list, TextField big                          */
+    --radius-2xl:   20px;    /* BottomSheet, BottomInfo top corners               */
+    --radius-3xl:   32px;    /* Modal dialog                                      */
+    --radius-full:  9999px;  /* Pill — Switch track, ProgressBar, Switch label    */
+}

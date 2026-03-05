@@ -1,0 +1,92 @@
+.tds-modal-portal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* ── Overlay (backdrop) ── */
+.tds-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: tds-modal-fade-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1);
+    cursor: pointer;
+}
+
+.is-exiting .tds-modal-overlay {
+    animation: tds-modal-fade-out 0.3s cubic-bezier(0.175, 0.885, 0.32, 1) forwards;
+}
+
+/* ── Content (dialog container) ── */
+.tds-modal-content {
+    position: relative;
+    background-color: var(--color-background);
+    border-radius: var(--radius-3xl);
+    width: 100%;
+    max-width: 320px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    animation: tds-modal-slide-up 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.is-exiting .tds-modal-content {
+    animation: tds-modal-slide-down 0.3s cubic-bezier(0.175, 0.885, 0.32, 1) forwards;
+}
+
+/* ── Keyframes ── */
+@keyframes tds-modal-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes tds-modal-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes tds-modal-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tds-modal-slide-down {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+}

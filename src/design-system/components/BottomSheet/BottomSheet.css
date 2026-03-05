@@ -1,0 +1,119 @@
+.tds-bottom-sheet-portal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-end;
+}
+
+.tds-bottom-sheet-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: tds-sheet-fade-in 0.25s ease;
+    cursor: pointer;
+}
+
+.tds-bottom-sheet-container {
+    position: relative;
+    margin: 16px;
+    width: 100%;
+    background-color: var(--color-background);
+    border-radius: var(--radius-3xl);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: tds-sheet-slide-up 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.tds-bottom-sheet-handle {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 8px;
+}
+
+.tds-bottom-sheet-handle__bar {
+    width: 36px;
+    height: 4px;
+    background-color: var(--color-border-active);
+    border-radius: 2px;
+}
+
+.tds-bottom-sheet-content {
+    padding: 0 20px 20px;
+}
+
+/* ─── Content stagger ────────────────────────────────────────────────────── */
+
+/* Handle: 시트보다 약간 뒤에 등장 */
+.tds-bottom-sheet-handle {
+    animation: tds-sheet-item-in 0.3s var(--motion-ease-out) 0.07s both;
+}
+
+/* Content 내부 요소들: nth-child 별 delay로 순서대로 슬라이드인 */
+.tds-bottom-sheet-content>* {
+    animation: tds-sheet-item-in 0.3s var(--motion-ease-out) both;
+}
+
+.tds-bottom-sheet-content>*:nth-child(1) {
+    animation-delay: 0.12s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(2) {
+    animation-delay: 0.17s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(3) {
+    animation-delay: 0.22s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(4) {
+    animation-delay: 0.27s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(6) {
+    animation-delay: 0.37s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(7) {
+    animation-delay: 0.42s;
+}
+
+.tds-bottom-sheet-content>*:nth-child(8) {
+    animation-delay: 0.47s;
+}
+
+@keyframes tds-sheet-item-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tds-sheet-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes tds-sheet-slide-up {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}

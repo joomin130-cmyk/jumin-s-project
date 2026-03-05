@@ -1,0 +1,149 @@
+.tds-tab {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Tab List ───────────────────────────────────────────────────────────── */
+.tds-tab-list {
+    position: relative;
+    display: flex;
+    border-bottom: 1.5px solid var(--color-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tds-tab-list::-webkit-scrollbar {
+    display: none;
+}
+
+.tds-tab-list--fluid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Tab Item ───────────────────────────────────────────────────────────── */
+.tds-tab-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 16px;
+    height: 48px;
+    font-size: var(--t6-size);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        color var(--motion-duration-normal) var(--motion-ease-in-out),
+        transform var(--motion-duration-spring) var(--motion-ease-spring);
+    transform-origin: center bottom;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+.tds-tab-item:active:not(.tds-tab-item--disabled) {
+    transform: scale(var(--motion-scale-pressed-subtle));
+    transition:
+        color var(--motion-duration-instant) ease-out,
+        transform var(--motion-duration-instant) ease-out;
+}
+
+.tds-tab--size-small .tds-tab-item {
+    height: 40px;
+    font-size: var(--st3-size);
+    padding: 0 12px;
+}
+
+.tds-tab--size-large .tds-tab-item {
+    height: 48px;
+    font-size: var(--t6-size);
+    padding: 0 16px;
+}
+
+.tds-tab-item:hover:not(.tds-tab-item--disabled) {
+    color: var(--color-text);
+}
+
+.tds-tab-item--active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.tds-tab-item--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ─── Label ──────────────────────────────────────────────────────────────── */
+.tds-tab-item__label {
+    position: relative;
+}
+
+/* ─── Red Bean (알림 뱃지) ────────────────────────────────────────────────── */
+.tds-tab-item__red-bean {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-danger);
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+.tds-tab--size-small .tds-tab-item__red-bean {
+    margin-top: 8px;
+}
+
+/* ─── Sliding Indicator ──────────────────────────────────────────────────── */
+.tds-tab-list__indicator {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 1px;
+    pointer-events: none;
+    transition:
+        left 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+        width 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ─── State layer (hover / active / focus) ───────────────────────────────── */
+.tds-tab-item::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 6px;
+    pointer-events: none;
+    background-color: transparent;
+    transition: background-color var(--motion-duration-fast) var(--motion-ease-in-out);
+}
+
+@media (hover: hover) {
+    .tds-tab-item:not(.tds-tab-item--disabled):hover::before {
+        background-color: var(--color-state-hover);
+    }
+}
+
+.tds-tab-item:not(.tds-tab-item--disabled):active::before {
+    background-color: var(--color-state-active);
+    transition: background-color var(--motion-duration-instant) ease-out;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-tab-item:focus-visible {
+    outline: none;
+}
+
+.tds-tab-item:focus-visible::before {
+    background-color: var(--color-state-focus);
+}
+
+/* ─── Tab Panel ──────────────────────────────────────────────────────────── */
+.tds-tab-panel {
+    padding: 16px 0;
+}

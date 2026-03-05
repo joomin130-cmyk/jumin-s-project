@@ -1,0 +1,28 @@
+/* src/design-system/foundation/motion.css */
+:root {
+    /* ─── Duration ───────────────────────────────────────────────────────────── */
+    --motion-duration-instant: 0.08s;
+    /* press-down snap            */
+    --motion-duration-fast: 0.15s;
+    /* state layer / color fade   */
+    --motion-duration-normal: 0.20s;
+    /* general transitions        */
+    --motion-duration-spring: 0.35s;
+    /* spring release             */
+
+    /* ─── Easing ─────────────────────────────────────────────────────────────── */
+    --motion-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* overshoot bounce */
+    --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+    /* ─── Scale ──────────────────────────────────────────────────────────────── */
+    --motion-scale-pressed-lg: 0.97;
+    /* large button             */
+    --motion-scale-pressed-md: 0.94;
+    /* icon button / chip       */
+    --motion-scale-pressed-sm: 0.88;
+    /* small icon button        */
+    --motion-scale-pressed-subtle: 0.98;
+    /* list row / menu item     */
+}

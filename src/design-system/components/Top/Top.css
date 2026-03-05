@@ -1,0 +1,248 @@
+.tds-top {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tds-top--transparent {
+    background-color: transparent;
+    border-bottom: none;
+}
+
+.tds-top--extended {
+    border-bottom: none;
+}
+
+/* ─── Navigation Row ─────────────────────────────────────────────────────── */
+.tds-top__nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 8px;
+    position: relative;
+}
+
+.tds-top__left,
+.tds-top__right {
+    display: flex;
+    align-items: center;
+    min-width: 40px;
+}
+
+.tds-top__right {
+    justify-content: flex-end;
+}
+
+.tds-top__center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 120px);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* ─── Title Variants ─────────────────────────────────────────────────────── */
+.tds-top__title {
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tds-top__title--button,
+.tds-top__title--selector {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-text);
+}
+
+.tds-top__title--button:hover,
+.tds-top__title--selector:hover {
+    opacity: 0.8;
+}
+
+.tds-top__title-chevron {
+    flex-shrink: 0;
+    color: var(--color-text);
+}
+
+/* ─── Action Button ──────────────────────────────────────────────────────── */
+.tds-top__action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--color-text);
+    transition: background-color 0.15s ease;
+}
+
+.tds-top__action:hover {
+    background-color: var(--greyOpacity100);
+}
+
+/* ─── Extended Content ───────────────────────────────────────────────────── */
+.tds-top__content {
+    padding: 8px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tds-top__upper {
+    margin-bottom: 8px;
+}
+
+.tds-top__title-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.tds-top__subtitle-top {
+    margin-bottom: 4px;
+}
+
+.tds-top__subtitle-bottom {
+    margin-top: 4px;
+}
+
+/* ─── Subtitle ───────────────────────────────────────────────────────────── */
+.tds-top__subtitle {
+    color: var(--color-text-secondary);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.tds-top__subtitle--button,
+.tds-top__subtitle--selector {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.tds-top__subtitle--button:hover,
+.tds-top__subtitle--selector:hover {
+    color: var(--color-text);
+}
+
+.tds-top__subtitle-chevron {
+    flex-shrink: 0;
+}
+
+.tds-top__subtitle-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ─── Lower Actions ──────────────────────────────────────────────────────── */
+.tds-top__lower {
+    margin-top: 8px;
+}
+
+.tds-top__lower-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.tds-top__lower-button:hover {
+    opacity: 0.8;
+}
+
+.tds-top__lower-cta {
+    display: flex;
+    gap: 8px;
+}
+
+.tds-top__lower-cta-btn {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: opacity 0.15s ease;
+}
+
+.tds-top__lower-cta-btn--primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.tds-top__lower-cta-btn--secondary {
+    background-color: var(--greyOpacity100);
+    color: var(--color-text);
+}
+
+.tds-top__lower-cta-btn:hover {
+    opacity: 0.85;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-top__action:focus-visible {
+    outline: none;
+}
+
+.tds-top__action:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.tds-top__title--button:focus-visible,
+.tds-top__title--selector:focus-visible {
+    outline: none;
+    opacity: 0.7;
+}
+
+.tds-top__subtitle--button:focus-visible,
+.tds-top__subtitle--selector:focus-visible {
+    outline: none;
+    color: var(--color-text);
+}
+
+.tds-top__lower-button:focus-visible {
+    outline: none;
+    opacity: 0.7;
+}
+
+.tds-top__lower-cta-btn:focus-visible {
+    outline: none;
+}
+
+.tds-top__lower-cta-btn:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}

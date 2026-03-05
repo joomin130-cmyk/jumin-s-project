@@ -1,0 +1,144 @@
+.tds-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.tds-menu__trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ─── List ───────────────────────────────────────────────────────────────── */
+.tds-menu__list {
+    position: absolute;
+    z-index: var(--z-tooltip, 1200);
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+    min-width: 160px;
+    background-color: var(--color-background);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    animation: tds-menu-appear 0.15s ease;
+}
+
+@keyframes tds-menu-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.tds-menu__list--bottom-start {
+    top: calc(100% + 6px);
+    left: 0;
+}
+
+.tds-menu__list--bottom-end {
+    top: calc(100% + 6px);
+    right: 0;
+}
+
+.tds-menu__list--top-start {
+    bottom: calc(100% + 6px);
+    left: 0;
+}
+
+.tds-menu__list--top-end {
+    bottom: calc(100% + 6px);
+    right: 0;
+}
+
+/* ─── Item ───────────────────────────────────────────────────────────────── */
+.tds-menu__item {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        background-color var(--motion-duration-fast)   var(--motion-ease-in-out),
+        transform        var(--motion-duration-spring) var(--motion-ease-spring);
+    transform-origin: center;
+    will-change: transform;
+    color: var(--color-text);
+}
+
+.tds-menu__item:active:not(.tds-menu__item--disabled) {
+    transform: scale(var(--motion-scale-pressed-subtle));
+    transition:
+        background-color var(--motion-duration-instant) ease-out,
+        transform        var(--motion-duration-instant) ease-out;
+}
+
+.tds-menu__item:hover:not(.tds-menu__item--disabled) {
+    background-color: var(--greyOpacity50);
+}
+
+.tds-menu__item--selected {
+    color: var(--color-primary);
+}
+
+.tds-menu__item--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tds-menu__item--destructive {
+    color: var(--color-danger);
+}
+
+.tds-menu__item-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tds-menu__item-label {
+    flex: 1;
+}
+
+.tds-menu__item-check {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────────── */
+.tds-menu__divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 4px 0;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-menu__trigger:focus-visible {
+    outline: none;
+    opacity: 0.7;
+}
+
+.tds-menu__item:focus-visible:not(.tds-menu__item--disabled) {
+    outline: none;
+}
+
+.tds-menu__item:focus-visible:not(.tds-menu__item--disabled)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}

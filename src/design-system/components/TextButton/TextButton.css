@@ -1,0 +1,76 @@
+.tds-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    padding: 2px 0;
+    transition: opacity 0.15s ease;
+}
+
+.tds-text-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tds-text-button:hover:not(:disabled) {
+    opacity: 0.7;
+}
+
+.tds-text-button:active:not(:disabled) {
+    opacity: 0.45;
+    transition: opacity var(--motion-duration-instant) ease-out;
+}
+
+.tds-text-button--underline {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Colors */
+.tds-text-button--color-primary {
+    color: var(--color-primary);
+}
+
+.tds-text-button--color-dark {
+    color: var(--color-text);
+}
+
+.tds-text-button--color-secondary {
+    color: var(--color-text-secondary);
+}
+
+/* Sizes */
+.tds-text-button--size-small {
+    font-size: var(--t7-size);
+}
+
+.tds-text-button--size-medium {
+    font-size: var(--t5-size);
+}
+
+.tds-text-button--size-large {
+    font-size: var(--t4-size);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+.tds-text-button {
+    position: relative;
+    border-radius: var(--radius-xs);
+}
+
+.tds-text-button:focus-visible {
+    outline: none;
+}
+
+.tds-text-button:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset: -2px -4px;
+    background-color: var(--color-state-focus);
+    border-radius: inherit;
+    pointer-events: none;
+}

@@ -1,0 +1,46 @@
+.tds-skeleton {
+    background-color: var(--color-surface-dimmed);
+    display: block;
+}
+
+/* Shimmer animation */
+.tds-skeleton--anim-shimmer {
+    background: linear-gradient(90deg,
+            var(--color-surface-dimmed) 0%,
+            var(--color-border) 50%,
+            var(--color-surface-dimmed) 100%);
+    background-size: 200% 100%;
+    animation: tds-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Pulse animation */
+.tds-skeleton--anim-pulse {
+    animation: tds-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* No animation */
+.tds-skeleton--anim-none {
+    animation: none;
+}
+
+@keyframes tds-skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes tds-skeleton-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
