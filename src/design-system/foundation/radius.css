@@ -8,7 +8,8 @@
     --radius-lg:    12px;    /* Button-lg/xl, Toast, SearchField, squircle icon   */
     --radius-input: 14px;    /* TextField box container                           */
     --radius-xl:    16px;    /* Menu list, TextField big                          */
-    --radius-2xl:   20px;    /* BottomSheet, BottomInfo top corners               */
+    --radius-2xl:   20px;    /* BottomSheet, BottomInfo top corners, StatCard     */
+    --radius-card:  28px;    /* 메인 콘텐츠 카드 (테이블 카드, 작업 카드 등)         */
     --radius-3xl:   32px;    /* Modal dialog                                      */
     --radius-full:  9999px;  /* Pill — Switch track, ProgressBar, Switch label    */
 }

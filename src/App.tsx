@@ -49,6 +49,8 @@ import { IkSanParkScreen } from './sections/IkSanParkScreen';
 import { NumberStepperSection } from './sections/NumberStepperSection';
 import { TossImpactLanding } from './sections/TossImpactLanding';
 import { DittoLanding } from './sections/DittoLanding';
+import { DentalLabScreen } from './sections/DentalLab';
+import { AllRequestsScreen } from './sections/DentalLab/AllRequestsScreen';
 
 // ---- Inner App (needs useToast which requires ToastProvider) ----
 function AppContent({ toastPosition, onToastPositionChange }: {
@@ -123,6 +125,8 @@ function AppContent({ toastPosition, onToastPositionChange }: {
 
             <div className="sidebar-group">
               <div className="sidebar-group-label">EXAMPLES</div>
+              <button className={`sidebar-nav-item ${activeSection === 'DentalLab' ? 'active' : ''}`} onClick={() => setActiveSection('DentalLab')}>🏭 치과기공 DMS</button>
+              <button className={`sidebar-nav-item ${activeSection === 'AllRequests' ? 'active' : ''}`} onClick={() => setActiveSection('AllRequests')}>📋 전체 의뢰서</button>
               <button className={`sidebar-nav-item ${activeSection === 'Ditto' ? 'active' : ''}`} onClick={() => setActiveSection('Ditto')}>🦷 Ditto 랜딩</button>
               <button className={`sidebar-nav-item ${activeSection === 'TossImpact' ? 'active' : ''}`} onClick={() => setActiveSection('TossImpact')}>🚀 토스 임팩트 랜딩</button>
               <button className={`sidebar-nav-item ${activeSection === 'Settings' ? 'active' : ''}`} onClick={() => setActiveSection('Settings')}>⚙️ 설정 화면</button>
@@ -173,6 +177,8 @@ function AppContent({ toastPosition, onToastPositionChange }: {
           {activeSection === 'BottomSheet' && <BottomSheetSection />}
           {activeSection === 'BottomInfo' && <BottomInfoSection />}
           {activeSection === 'BottomCTA' && <BottomCTASection />}
+          {activeSection === 'DentalLab' && <DentalLabScreen />}
+          {activeSection === 'AllRequests' && <AllRequestsScreen />}
           {activeSection === 'Ditto' && <DittoLanding />}
           {activeSection === 'TossImpact' && <TossImpactLanding />}
           {activeSection === 'Settings' && <SettingsScreen />}

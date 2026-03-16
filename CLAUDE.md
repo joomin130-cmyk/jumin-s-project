@@ -2,276 +2,123 @@
 
 ## Critical Rule: Never Create UI Components from Scratch
 
-This project has a complete design system. **Always use existing components.** Do not write raw HTML elements (`<button>`, `<input>`, `<div>` wrappers, etc.) when a component already covers the use case.
+이 프로젝트에는 완성된 디자인 시스템이 있습니다. **항상 기존 컴포넌트를 사용하세요.**
+`<button>`, `<input>`, `<div>` 래퍼 등 raw HTML을 직접 작성하지 마세요.
 
-All components are available via the single import path:
 ```ts
 import { Button, TextField, Modal, ... } from './design-system';
-// or from '@/design-system' depending on tsconfig paths
+// 또는 tsconfig paths에 따라 '@/design-system'
 ```
+
+---
+
+## Detailed Reference
+
+> 전체 API / 토큰 / 훅은 아래 파일을 읽어서 사용하세요:
+> - **컴포넌트 API**: `.claude/docs/component-apis.md`
+> - **디자인 토큰** (색상/간격/타입/반경/모션/그림자): `.claude/docs/design-tokens.md`
+> - **훅** (useDialog, useToast, useBottomSheet): `.claude/docs/hooks.md`
 
 ---
 
 ## Available Components
 
 ### Basic
-| Component | Import name | File |
-|-----------|-------------|------|
-| Badge | `Badge` | `components/Badge/Badge.tsx` |
-| Border | `Border` | `components/Border/Border.tsx` |
-| Button | `Button` | `components/Button/Button.tsx` |
-| Checkbox | `Checkbox` | `components/Checkbox/Checkbox.tsx` |
-| Icon Button | `IconButton` | `components/IconButton/IconButton.tsx` |
-| Text Button | `TextButton` | `components/TextButton/TextButton.tsx` |
-| Switch | `Switch` | `components/Switch/Switch.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `Badge` | `Badge` | 색상 태그/라벨. fill/weak variant |
+| `Border` | `Border` | 구분선 |
+| `Button` | `Button` | 주요 액션 버튼. color/variant/display/size |
+| `Checkbox` | `Checkbox` | 체크박스. `Checkbox.Circle` / `Checkbox.Line` |
+| `IconButton` | `IconButton` | 아이콘만 있는 버튼 |
+| `TextButton` | `TextButton` | 텍스트만 있는 경량 버튼 |
+| `Switch` | `Switch` | 온/오프 토글. 완전 제어 |
 
 ### Input
-| Component | Import name | File |
-|-----------|-------------|------|
-| Text Field | `TextField` | `components/TextField/TextField.tsx` |
-| Text Area | `TextArea` | `components/TextField/TextArea.tsx` |
-| Split Text Field | `SplitTextField` | `components/TextField/SplitTextField.tsx` |
-| Search Field | `SearchField` | `components/SearchField/SearchField.tsx` |
-| Slider | `Slider` | `components/Slider/Slider.tsx` |
-| Number Stepper | `NumberStepper` | `components/NumberStepper/NumberStepper.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `TextField` | `TextField` | 텍스트 입력. 4가지 variant, 에러/도움말 지원 |
+| `TextArea` | `TextArea` | 멀티라인 텍스트 입력 |
+| `SplitTextField` | `SplitTextField` | 분할 입력 (인증번호 등) |
+| `SearchField` | `SearchField` | 검색 전용 입력 |
+| `Slider` | `Slider` | 범위 선택 슬라이더 |
+| `NumberStepper` | `NumberStepper` | +/− 버튼으로 숫자 증감. 완전 제어 |
 
 ### Navigation & Selection
-| Component | Import name | File |
-|-----------|-------------|------|
-| Tab | `Tab` | `components/Tab/Tab.tsx` |
-| Segmented Control | `SegmentedControl` | `components/SegmentedControl/SegmentedControl.tsx` |
-| Menu | `Menu` | `components/Menu/Menu.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `Tab` | `Tab` | 탭 네비게이션. compound component |
+| `SegmentedControl` | `SegmentedControl` | 세그먼트 필터. options 배열 |
+| `Menu` | `Menu` | 드롭다운 메뉴. trigger prop으로 토글 |
 
 ### Data Display
-| Component | Import name | File |
-|-----------|-------------|------|
-| List | `List` | `components/List/List.tsx` |
-| List Row | `ListRow` | `components/ListRow/ListRow.tsx` |
-| List Header/Footer | `ListHeader`, `ListFooter` | `components/ListRow/ListHeaderFooter.tsx` |
-| Progress Bar | `ProgressBar` | `components/ProgressBar/ProgressBar.tsx` |
-| Progress Stepper | `ProgressStepper` | `components/ProgressStepper/ProgressStepper.tsx` |
-| Rating | `Rating` | `components/Rating/Rating.tsx` |
-| Skeleton | `Skeleton` | `components/Skeleton/Skeleton.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `List` | `List` | 목록 컨테이너 |
+| `ListRow` | `ListRow` | 목록 행. contents/subTitle (title/description 아님) |
+| `ListHeader`, `ListFooter` | `ListHeader`, `ListFooter` | 목록 헤더/푸터 |
+| `ProgressBar` | `ProgressBar` | 진행 막대 |
+| `ProgressStepper` | `ProgressStepper` | 단계 표시기 |
+| `Rating` | `Rating` | 별점 |
+| `Skeleton` | `Skeleton` | 로딩 플레이스홀더 |
 
 ### Feedback & Overlay
-| Component | Import name | File |
-|-----------|-------------|------|
-| Toast | `Toast`, `ToastProvider` | `components/Toast/Toast.tsx` |
-| Tooltip | `Tooltip` | `components/Tooltip/Tooltip.tsx` |
-| Modal | `Modal` | `components/Modal/Modal.tsx` |
-| Alert Dialog | `AlertDialog` | `components/Dialog/Dialog.tsx` |
-| Confirm Dialog | `ConfirmDialog` | `components/Dialog/Dialog.tsx` |
-| Bottom Sheet | `BottomSheet` | `components/BottomSheet/BottomSheet.tsx` |
-| Bottom Info | `BottomInfo` | `components/BottomInfo/BottomInfo.tsx` |
-| Bottom CTA | `BottomCTA` | `components/BottomCTA/BottomCTA.tsx` |
-| Loader | `Loader` | `components/Loader/Loader.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `Toast`, `ToastProvider` | `Toast` | 짧은 알림 메시지 |
+| `Tooltip` | `Tooltip` | hover 시 설명 말풍선. content는 string만 |
+| `AlertDialog` | `AlertDialog` | 단순 확인 다이얼로그 (버튼 1개) |
+| `ConfirmDialog` | `ConfirmDialog` | 확인/취소 다이얼로그 (버튼 2개) |
+| `Modal` | `Modal` | 저수준 오버레이 primitive |
+| `BottomSheet` | `BottomSheet` | 자유 레이아웃 바텀 패널 |
+| `BottomInfo` | `BottomInfo` | 제목+설명 고정 바텀 패널 |
+| `BottomCTA` | `BottomCTA` | 하단 고정 CTA 버튼. Single/Double |
+| `Loader` | `Loader` | 스피너 로더 |
 
 ### Navigation
-| Component | Import name | File |
-|-----------|-------------|------|
-| Top Bar | `Top` | `components/Top/Top.tsx` |
+| 컴포넌트 | Import | 한 줄 설명 |
+|---|---|---|
+| `Top` | `Top` | 상단 앱 바. 뒤로가기/타이틀/서브타이틀/하단 영역 지원 |
 
 ### Hooks
-| Hook | Import name | File |
-|------|-------------|------|
-| Dialog state | `useDialog` | `hooks/useDialog.ts` |
-| Toast | `useToast` | `hooks/useToast.ts` |
-| Bottom Sheet | `useBottomSheet` | `hooks/useBottomSheet.ts` |
+| 훅 | Import | 용도 |
+|---|---|---|
+| `useDialog` | `useDialog` | async/await 방식으로 다이얼로그 제어 |
+| `useToast` | `useToast` | Toast 메시지 표시 |
+| `useBottomSheet` | `useBottomSheet` | BottomSheet 열기/닫기 상태 관리 |
 
 ---
 
-## Key API Contracts
+## Overlay 선택 가이드
 
-### Button
-```tsx
-<Button
-  color="primary"       // 'primary' | 'danger' | 'light' | 'dark'
-  variant="fill"        // 'fill' | 'weak'
-  display="inline"      // 'inline' | 'full'  — NOTE: 'block' does NOT exist
-  size="medium"         // 'small' | 'medium' | 'large' | 'xlarge'
-  loading={false}
-  disabled={false}
-  as="button"           // 'button' | 'a'
->
-  Label
-</Button>
-```
-
-### AlertDialog
-```tsx
-// onClose, NOT onOpenChange
-<AlertDialog
-  open={open}
-  onClose={() => setOpen(false)}   // REQUIRED — () => void
-  title="제목"
-  description="내용"
-  confirmLabel="확인"
-  onConfirm={() => { /* action */ }}  // auto-closes after — do NOT call onClose here
-/>
-```
-
-### ConfirmDialog (compound component)
-```tsx
-<ConfirmDialog
-  open={open}
-  onClose={() => setOpen(false)}
-  actionsLayout="split"   // 'split' (equal-width) | 'end' (right-aligned)
-  title={<ConfirmDialog.Title>제목</ConfirmDialog.Title>}
-  description={<ConfirmDialog.Description>내용</ConfirmDialog.Description>}
-  cancelButton={
-    <ConfirmDialog.CancelButton onClick={() => {}}>
-      취소  {/* auto-closes — do NOT call onClose manually */}
-    </ConfirmDialog.CancelButton>
-  }
-  confirmButton={
-    <ConfirmDialog.ConfirmButton color="danger" onClick={() => { /* action */ }}>
-      삭제  {/* auto-closes — do NOT call onClose manually */}
-    </ConfirmDialog.ConfirmButton>
-  }
-/>
-```
-
-### Modal (low-level primitive — prefer AlertDialog/ConfirmDialog)
-```tsx
-<Modal open={open} onOpenChange={setOpen}>
-  <Modal.Overlay />
-  <Modal.Content>
-    {/* content */}
-  </Modal.Content>
-</Modal>
-```
-
-### Tab (compound component)
-```tsx
-<Tab defaultValue="tab1" size="large">   // size: 'small' | 'large'
-  <Tab.List fluid ariaLabel="섹션">
-    <Tab.Item value="tab1">탭 1</Tab.Item>
-    <Tab.Item value="tab2" disabled>탭 2</Tab.Item>
-  </Tab.List>
-  <Tab.Panel value="tab1">내용 1</Tab.Panel>
-  <Tab.Panel value="tab2">내용 2</Tab.Panel>
-</Tab>
-```
-
-### useToast
-```tsx
-const toast = useToast();
-toast.show('메시지', {
-  type: 'default' | 'success' | 'error' | 'warning',
-  position: 'top' | 'bottom',   // ToastPosition
-  duration: 3000,
-});
-```
-
-### ListRow
-```tsx
-// ⚠️ props 이름 주의: title/description이 아니라 contents/subTitle
-<ListRow
-  contents="항목 이름"           // React.ReactNode — 기본 텍스트 또는 커스텀 노드
-  subTitle="부가 설명"           // React.ReactNode? — contents 아래 작은 텍스트
-  left={<ListRow.AssetIcon>...</ListRow.AssetIcon>}  // 왼쪽 영역
-  right={<Switch ... />}        // 오른쪽 영역 (Switch, Badge 등)
-  withArrow={false}             // true면 오른쪽에 ChevronRight 자동 추가
-  verticalPadding="medium"      // 'small' | 'medium' | 'large' | 'xlarge'
-  nonInteractive={false}        // Switch 등 right에 인터랙션이 있을 때 true
-  onClick={() => {}}            // 클릭 핸들러 (HTMLAttributes에서 상속)
-/>
-
-// 왼쪽 에셋 서브컴포넌트
-<ListRow.AssetIcon shape="squircle" size={40} color="#eee">
-  <Icon />
-</ListRow.AssetIcon>
-
-<ListRow.AssetImage src="..." shape="squircle" size={40} />
-<ListRow.AssetText size={40}>AB</ListRow.AssetText>
-
-// 텍스트 레이아웃 서브컴포넌트 (contents 대신 복잡한 텍스트 배치에 사용)
-<ListRow.Texts
-  label="주 텍스트"
-  description="보조 텍스트"
-  caption="캡션"
-  layout="2RowTypeA"    // '1RowTypeA'|'1RowTypeB'|'2RowTypeA'~'D'|'3RowTypeA'~'C'
-  align="left"          // 'left' | 'right'
-/>
-```
-
-### ListHeader / ListFooter
-```tsx
-// ⚠️ ListHeader는 label이 아니라 title
-<ListHeader
-  title="섹션 이름"        // string (필수)
-  description="부가 설명" // string?
-  rightAction={<TextButton>전체보기</TextButton>}  // React.ReactNode?
-/>
-
-// ⚠️ ListFooter는 children으로 콘텐츠 전달 (label prop 없음)
-<ListFooter align="left">  {/* 'left' | 'center' | 'right' */}
-  주의사항 텍스트
-</ListFooter>
-```
-
-### NumberStepper
-```tsx
-// 키보드 없이 정수를 증감하는 컴포넌트 (완전 controlled)
-<NumberStepper
-  value={count}
-  onChange={setCount}
-  min={0}              // 하한 — 이 값에서 − 버튼 비활성화 (기본 0)
-  max={10}             // 상한 — 이 값에서 + 버튼 비활성화 (기본 100)
-  step={1}             // 증감 단위 (기본 1)
-  variant="field"      // 'field' (테두리 박스) | 'standalone' (원형 버튼)
-  size="medium"        // 'small' | 'medium' | 'large'
-  disabled={false}
-/>
-```
-- `variant="field"`: 하나의 bordered box 안에 −/숫자/+ 가 들어가는 TextField 스타일
-- `variant="standalone"`: 원형 버튼과 숫자가 독립적으로 배치되는 수량 선택 카운터
-- 내부 state 없음 — 항상 `value` + `onChange` 쌍으로 사용
-
-### List — 패딩 통일 패턴
-`ListRow`, `ListHeader`, `ListFooter`는 모두 `--tds-list-padding-h` CSS 변수(기본 24px)로
-가로 패딩이 연동되어 있습니다. **기본값 그대로 쓰면 자동으로 좌측이 정렬됩니다.**
-
-패딩을 바꾸고 싶을 때는 부모에 변수 한 줄만 추가합니다:
-```tsx
-// 예: 더 좁은 패딩이 필요한 카드 안 리스트
-<div style={{ '--tds-list-padding-h': '16px' } as React.CSSProperties}>
-  <ListHeader title="섹션" />
-  <ListRow contents="항목" withArrow />
-  <ListFooter>안내 텍스트</ListFooter>
-</div>
-```
-
----
-
-## Design Tokens (CSS Custom Properties)
-
-Defined in `src/design-system/foundation/colors.css` and companion files.
-
-### Colors
-- `--color-primary`, `--color-danger`
-- `--color-text`, `--color-text-secondary`, `--color-text-disabled`
-- `--color-background`, `--color-background-secondary`
-
-### Typography sizes
-- `--t1-size` through `--t8-size`
-
-### Radius
-- `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`, `--radius-full`
-
-### Z-index
-- `--z-modal`, `--z-toast`, `--z-tooltip`
+| 상황 | 컴포넌트 |
+|---|---|
+| 단순 확인 메시지 (버튼 1개) | `AlertDialog` |
+| 확인/취소 선택 (버튼 2개) | `ConfirmDialog` |
+| 제목+설명 고정 바텀 패널 | `BottomInfo` |
+| 스크롤/폼/목록이 있는 바텀 패널 | `BottomSheet` |
+| 완전 커스텀 오버레이 (위 케이스 불가 시) | `Modal` |
+| 화면 하단 고정 버튼 | `BottomCTA` |
 
 ---
 
 ## Common Mistakes to Avoid
 
-1. **`display="block"` does not exist on Button** — use `display="full"` instead.
-2. **`AlertDialog` uses `onClose`, not `onOpenChange`** — same signature as `ConfirmDialog.onClose`.
-3. **`ConfirmDialog.CancelButton` and `.ConfirmButton` auto-close** — never call `onClose()` inside their `onClick`.
-4. **`actionsLayout` values are `'split'` and `'end'`** — not `'horizontal'` or `'right'`.
-5. **Do not import from deep paths** — always import from `'./design-system'` (the index).
-6. **Do not create custom modal/dialog/toast markup** — `Modal`, `AlertDialog`, `ConfirmDialog`, and `BottomSheet` cover all overlay patterns.
-7. **`ListRow` uses `contents` / `subTitle`**, not `title` / `description` — these are common wrong guesses.
-8. **`ListHeader` uses `title`** (string), not `label`. **`ListFooter`** uses `children`, not `label`.
-9. **`ListRow` with Switch/interactive right element** — add `nonInteractive` to prevent the row itself from being a click target.
+1. **`Button display="block"` 없음** → `display="full"` 사용
+2. **`AlertDialog`는 `onClose`** — `onOpenChange` 아님
+3. **`ConfirmDialog` 버튼은 자동 닫힘** — `onClick` 안에서 `onClose()` 호출 금지
+4. **`actionsLayout`은 `'split'`/`'end'`** — `'horizontal'`/`'right'` 없음
+5. **항상 `'./design-system'` 단일 경로로 import** — deep path 금지
+6. **커스텀 modal/dialog 마크업 금지** — AlertDialog/ConfirmDialog/BottomSheet가 모든 케이스 커버
+7. **`ListRow`는 `contents`/`subTitle`** — `title`/`description` 아님
+8. **`ListHeader`는 `title`** — `label` 아님. `ListFooter`는 `children` 사용
+9. **`ListRow` + Switch** — `nonInteractive` 추가해서 행 자체가 클릭 타겟 되지 않도록
+10. **`Menu.Trigger`/`Menu.List` 없음** — trigger는 prop, 항목은 children으로 직접 전달
+11. **lucide-react `Menu` 충돌** → `import { Menu as MenuIcon } from 'lucide-react'`
+12. **`BottomSheet`=`open`, `BottomInfo`=`isOpen`** — prop 이름 혼동 주의
+13. **`Switch`/`Checkbox` `onChange` 인자는 `boolean`** — `ChangeEvent` 아님
+14. **`Checkbox`는 `Checkbox.Circle` / `Checkbox.Line`** — 단독 `<Checkbox />` 불가
+15. **`BottomCTA`는 `BottomCTA.Single` / `BottomCTA.Double`** — 단독 불가
+16. **`Top` `onBack`+`onClose` 동시 제공 시 `onBack`(←)만 표시** — X 버튼은 `right` prop으로
+17. **`Tooltip content`는 string만** — ReactNode 불가
+18. **`useDialog`는 UI 렌더 안 함** — `dialogState`를 AlertDialog에 수동 연결 필요
